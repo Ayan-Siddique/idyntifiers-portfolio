@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" fill="none">
+  <defs>
+    <style>
+      .white { fill: #FFFFFF; }
+      .blue { fill: #236EF2; }
+    </style>
+  </defs>
+
+  <g id="idyntifiers-logomark-dark">
+    
+    <rect id="i-top-bar" class="white" x="62" y="20" width="116" height="32" />
+
+    
+    <rect id="i-bottom-bar" class="white" x="62" y="228" width="116" height="32" />
+
+    
+    <polygon id="i-pillar-top" class="white" points="103,52 137,52 137,102 120,85 103,102" />
+
+    
+    <polygon id="i-pillar-bottom" class="white" points="120,101 137,118 137,228 103,228 103,118" />
+
+    
+    <polygon id="diamond-left-top" class="blue" points="95,78 95,140 15,140" />
+
+    
+    <polygon id="diamond-left-bottom" class="white" points="15,145 95,145 95,212" />
+
+    
+    <polygon id="diamond-right-d" class="white" points="145,78 214,142.5 145,212 145,172 176,142.5 145,112" />
+  </g>
+</svg>
