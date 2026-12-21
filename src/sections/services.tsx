@@ -1,280 +1,74 @@
 "use client";
 
-import type { SVGProps } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Title from "@/components/Title";
-import { cn } from "@/lib/utils";
 
-type ServiceCard = {
-  id: string;
+type ServiceData = {
+  number: string;
   title: string;
   description: string;
   offerings: string[];
-  gridClass: string;
-  cardClass: string;
-  titleClass: string;
-  descriptionClass: string;
-  offeringsClass: string;
-  iconClass: string;
-  buttonClass: string;
-  icon: (props: SVGProps<SVGSVGElement>) => React.JSX.Element;
 };
 
-function NeuralBrainIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M15.5 8.5a4.5 4.5 0 0 0-8.2 2.6c-2.2 1-3.3 3.6-2.5 5.9a4.5 4.5 0 0 0 .6 7.8 4.5 4.5 0 0 0 7.1 4.2V12.2" />
-      <path d="M24.5 8.5a4.5 4.5 0 0 1 8.2 2.6c2.2 1 3.3 3.6 2.5 5.9a4.5 4.5 0 0 1-.6 7.8 4.5 4.5 0 0 1-7.1 4.2V12.2" />
-      <path d="M20 7.5v25" />
-      <circle cx="14.5" cy="17" r="1.6" />
-      <circle cx="25.5" cy="17" r="1.6" />
-      <circle cx="14.5" cy="24.5" r="1.6" />
-      <circle cx="25.5" cy="24.5" r="1.6" />
-      <path d="M16.1 17H20m0 7.5h3.9" />
-    </svg>
-  );
-}
+const AI_SERVICE: ServiceData = {
+  number: "01",
+  title: "Artificial Intelligence & ML",
+  description: "Harness the power of data and intelligent automation.",
+  offerings: [
+    "GenAI Solutions",
+    "LLMs",
+    "Predictive Analytics",
+    "Computer Vision",
+  ],
+};
 
-function CodeBracketsIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M13 13 6.5 20 13 27" />
-      <path d="m27 13 6.5 7-6.5 7" />
-      <path d="M22.5 10.5 17.5 29.5" />
-    </svg>
-  );
-}
+const SOFTWARE_SERVICE: ServiceData = {
+  number: "02",
+  title: "Software Development",
+  description: "Robust, scalable systems built for enterprise needs.",
+  offerings: [
+    "Custom Software",
+    "SaaS Apps",
+    "API Integration",
+    "System Modernization",
+  ],
+};
 
-function BrowserWindowIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <rect x="5" y="7" width="30" height="26" rx="4" />
-      <path d="M5 14.5h30" />
-      <circle cx="9.5" cy="10.8" r="0.9" fill="currentColor" stroke="none" />
-      <circle cx="13" cy="10.8" r="0.9" fill="currentColor" stroke="none" />
-      <circle cx="16.5" cy="10.8" r="0.9" fill="currentColor" stroke="none" />
-      <rect x="22" y="19.5" width="8" height="8" rx="1.5" />
-      <path d="M10 20.5h7.5M10 25h5.5" />
-    </svg>
-  );
-}
+const WEB_SERVICE: ServiceData = {
+  number: "03",
+  title: "Web Development",
+  description: "High-performance websites and complex web platforms.",
+  offerings: ["Full-Stack Dev", "E-commerce", "PWAs", "CMS Development"],
+};
 
-function SmartphoneOutlineIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <rect x="10.5" y="5" width="19" height="30" rx="4" />
-      <path d="M17.5 9h5" />
-      <rect x="14.5" y="13.5" width="11" height="8" rx="1.5" />
-      <path d="M15 26h10M17 30h6" />
-    </svg>
-  );
-}
+const MOBILE_SERVICE: ServiceData = {
+  number: "04",
+  title: "Mobile App Development",
+  description: "Native and cross-platform apps that users love.",
+  offerings: ["iOS & Android", "React Native", "App UI/UX", "Maintenance"],
+};
 
-function DesignCursorIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="m14 13 16 6.5-6.8 2.7-2.7 6.8L14 13Z" />
-      <path d="m23.5 22.5 5.5 5.5" />
-      <path d="M10 10 7.5 7.5M14 7.5V5M7.5 14H5" />
-    </svg>
-  );
-}
-
-function InfrastructureNetworkIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <rect x="15.5" y="15.5" width="9" height="9" rx="2" />
-      <circle cx="9" cy="10" r="3" />
-      <circle cx="31" cy="10" r="3" />
-      <circle cx="9" cy="30" r="3" />
-      <circle cx="31" cy="30" r="3" />
-      <path d="m11.2 12.2 4.3 4.3M28.8 12.2l-4.3 4.3M11.2 27.8l4.3-4.3M28.8 27.8l-4.3-4.3" />
-    </svg>
-  );
-}
-
-const SERVICES: ServiceCard[] = [
-  {
-    id: "01",
-    title: "Artificial Intelligence & ML",
-    description: "Harness the power of data and intelligent automation.",
-    offerings: [
-      "GenAI Solutions",
-      "LLMs",
-      "Predictive Analytics",
-      "Computer Vision",
-    ],
-    gridClass: "md:col-span-2 lg:col-span-7",
-    cardClass:
-      "bg-gradient-to-br from-[#0052FF] via-[#074BE8] to-[#1A6DFF] text-white hover:shadow-[0_22px_50px_rgba(0,82,255,0.28)]",
-    titleClass: "text-white",
-    descriptionClass: "text-blue-50/90",
-    offeringsClass: "text-blue-100/75",
-    iconClass: "text-white",
-    buttonClass:
-      "border-white/45 text-white group-hover:border-white group-hover:bg-white group-hover:text-[#0052FF]",
-    icon: NeuralBrainIcon,
-  },
-  {
-    id: "02",
-    title: "Software Development",
-    description: "Robust, scalable systems built for enterprise needs.",
-    offerings: [
-      "Custom Software",
-      "SaaS Apps",
-      "API Integration",
-      "System Modernization",
-    ],
-    gridClass: "md:col-span-1 lg:col-span-5",
-    cardClass:
-      "bg-[#F1F5FE] text-neutral-950 hover:bg-[#E8EFFD] hover:shadow-[0_18px_40px_rgba(15,23,42,0.07)]",
-    titleClass: "text-neutral-950",
-    descriptionClass: "text-neutral-600",
-    offeringsClass: "text-neutral-500",
-    iconClass: "text-[#0A54FF]",
-    buttonClass:
-      "border-neutral-900/35 text-neutral-900 group-hover:border-neutral-900 group-hover:bg-neutral-900 group-hover:text-white",
-    icon: CodeBracketsIcon,
-  },
-  {
-    id: "03",
-    title: "Web Development",
-    description: "High-performance websites and complex web platforms.",
-    offerings: ["Full-Stack Dev", "E-commerce", "PWAs", "CMS Development"],
-    gridClass: "md:col-span-1 lg:col-span-4",
-    cardClass:
-      "bg-[#FFBE0B] text-neutral-950 hover:bg-[#F5B400] hover:shadow-[0_18px_40px_rgba(245,180,0,0.22)]",
-    titleClass: "text-neutral-950",
-    descriptionClass: "text-neutral-900/80",
-    offeringsClass: "text-neutral-900/70",
-    iconClass: "text-neutral-950",
-    buttonClass:
-      "border-neutral-950/35 text-neutral-950 group-hover:border-neutral-950 group-hover:bg-neutral-950 group-hover:text-[#FFBE0B]",
-    icon: BrowserWindowIcon,
-  },
-  {
-    id: "04",
-    title: "Mobile App Development",
-    description: "Native and cross-platform apps that users love.",
-    offerings: ["iOS & Android", "React Native", "App UI/UX", "Maintenance"],
-    gridClass: "md:col-span-1 lg:col-span-4",
-    cardClass:
-      "bg-[#FFF8E7] text-neutral-950 hover:bg-[#FDF2D6] hover:shadow-[0_18px_40px_rgba(15,23,42,0.07)]",
-    titleClass: "text-neutral-950",
-    descriptionClass: "text-neutral-600",
-    offeringsClass: "text-neutral-500",
-    iconClass: "text-[#B58214]",
-    buttonClass:
-      "border-neutral-900/35 text-neutral-900 group-hover:border-neutral-900 group-hover:bg-neutral-900 group-hover:text-white",
-    icon: SmartphoneOutlineIcon,
-  },
-  {
-    id: "05",
-    title: "UI/UX & Product Design",
-    description: "Crafting intuitive interfaces and seamless user journeys.",
-    offerings: [
-      "UI/UX Design",
-      "Prototyping",
-      "Design Systems",
-      "Product Design",
-    ],
-    gridClass: "md:col-span-1 lg:col-span-4",
-    cardClass:
-      "bg-[#E9F5EE] text-neutral-950 hover:bg-[#DEF0E5] hover:shadow-[0_18px_40px_rgba(15,23,42,0.07)]",
-    titleClass: "text-neutral-950",
-    descriptionClass: "text-neutral-600",
-    offeringsClass: "text-neutral-500",
-    iconClass: "text-[#15803D]",
-    buttonClass:
-      "border-neutral-900/35 text-neutral-900 group-hover:border-neutral-900 group-hover:bg-neutral-900 group-hover:text-white",
-    icon: DesignCursorIcon,
-  },
-  {
-    id: "06",
-    title: "IT Consulting & Enterprise",
-    description: "Guiding your digital transformation and IT infrastructure.",
-    offerings: [
-      "Digital Transformation",
-      "ERP Solutions",
-      "IT Consulting",
-      "App Integration",
-    ],
-    gridClass: "md:col-span-2 lg:col-span-12",
-    cardClass:
-      "bg-gradient-to-br from-[#0052FF] via-[#0647EC] to-[#1A6DFF] text-white hover:shadow-[0_22px_50px_rgba(0,82,255,0.28)]",
-    titleClass: "text-white",
-    descriptionClass: "text-blue-50/90",
-    offeringsClass: "text-blue-100/75",
-    iconClass: "text-white",
-    buttonClass:
-      "border-white/45 text-white group-hover:border-white group-hover:bg-white group-hover:text-[#0052FF]",
-    icon: InfrastructureNetworkIcon,
-  },
-];
+const DESIGN_SERVICE: ServiceData = {
+  number: "05",
+  title: "UI/UX & Product Design",
+  description: "Crafting intuitive interfaces and seamless user journeys.",
+  offerings: [
+    "UI/UX Design",
+    "Prototyping",
+    "Design Systems",
+    "Product Design",
+  ],
+};
 
 export function Services() {
   return (
     <section
       id="services"
-      className="w-full bg-[#080808] px-4 py-20 text-white sm:px-6 md:py-28 lg:px-8"
+      className="w-full bg-white px-4 py-20 text-neutral-950 sm:px-6 md:py-28 lg:px-8 dark:bg-[#080808] dark:text-white"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Section Heading */}
+        {/* Reuse Existing Editorial Section Heading */}
         <Title
           eyebrow="WHAT WE DO"
           heading="Technology solutions "
@@ -285,91 +79,552 @@ export function Services() {
           className="mb-12 md:mb-14"
         />
 
-        {/* Asymmetric Reference Bento Grid */}
+        {/* Editorial Asymmetric Bento Grid — 5 Distinct Service Compositions */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
-          {SERVICES.map((service, index) => {
-            const Icon = service.icon;
-            const isFullWidthFeature = service.id === "06";
-
-            return (
-              <motion.article
-                key={service.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.45,
-                  delay: (index % 3) * 0.06,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className={cn(
-                  "group relative flex min-h-[280px] flex-col justify-between rounded-[28px] p-7 transition-all duration-300 hover:-translate-y-1 sm:min-h-[320px] sm:p-9 lg:min-h-[340px] lg:p-10",
-                  isFullWidthFeature && "lg:min-h-[280px]",
-                  service.gridClass,
-                  service.cardClass,
-                )}
-              >
-                {/* Top Row: Minimal Line Icon + Circular Arrow Button */}
-                <div className="flex items-start justify-between gap-4">
-                  <Icon
-                    className={cn(
-                      "h-11 w-11 shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12",
-                      service.iconClass,
-                    )}
-                  />
-
-                  <a
-                    href="#contact"
-                    aria-label={`Start a project for ${service.title}`}
-                    className={cn(
-                      "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all duration-300",
-                      service.buttonClass,
-                    )}
-                  >
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                </div>
-
-                {/* Bottom Content: Title, Description, Offerings */}
-                <div
-                  className={cn(
-                    "mt-10 sm:mt-12",
-                    isFullWidthFeature &&
-                      "lg:flex lg:items-end lg:justify-between lg:gap-10",
-                  )}
-                >
-                  <div className={cn(isFullWidthFeature && "lg:max-w-2xl")}>
-                    <h3
-                      className={cn(
-                        "text-2xl font-semibold tracking-tight sm:text-3xl lg:text-[36px] lg:leading-[1.12]",
-                        service.titleClass,
-                      )}
-                    >
-                      {service.title}
-                    </h3>
-                    <p
-                      className={cn(
-                        "mt-3 max-w-xl text-base leading-relaxed sm:text-[18px]",
-                        service.descriptionClass,
-                      )}
-                    >
-                      {service.description}
-                    </p>
-                  </div>
-
-                  <p
-                    className={cn(
-                      "mt-4 text-xs font-medium tracking-wide sm:text-sm",
-                      isFullWidthFeature && "lg:mt-0 lg:shrink-0 lg:text-right",
-                      service.offeringsClass,
-                    )}
-                  >
-                    {service.offerings.join("  ·  ")}
+          {/* 01: ARTIFICIAL INTELLIGENCE & ML — Electric Blue (Horizontal Feature Split, Title Top-Left) */}
+          <motion.article
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#0052FF] p-7 text-white ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(0,82,255,0.24)] sm:p-9 md:col-span-2 lg:col-span-8 lg:p-10 dark:bg-[#004AE0] dark:ring-white/10"
+          >
+            <div className="relative z-10 grid h-full grid-cols-1 gap-8 md:grid-cols-12 md:items-stretch">
+              {/* Left: Primary Focus Title, Description, Structured Offerings */}
+              <div className="flex flex-col justify-between md:col-span-7">
+                <div>
+                  <span className="inline-block font-mono text-xs font-semibold tracking-[0.2em] text-blue-100/80 uppercase">
+                    Intelligence &amp; Automation
+                  </span>
+                  <h3 className="mt-3 text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-4xl lg:text-[42px]">
+                    {AI_SERVICE.title}
+                  </h3>
+                  <p className="mt-4 max-w-md text-base leading-relaxed text-blue-50/90 sm:text-lg">
+                    {AI_SERVICE.description}
                   </p>
                 </div>
-              </motion.article>
-            );
-          })}
+
+                <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-white/20 pt-5 text-xs font-medium text-blue-50/90 sm:text-sm">
+                  {AI_SERVICE.offerings.map((item) => (
+                    <li key={item} className="flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="h-1 w-1 rounded-full bg-white/80"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Right: Oversized Number + Abstract Neural Lattice Graphic + Inline CTA */}
+              <div className="flex flex-col justify-between md:col-span-5 md:items-end">
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-[64px] leading-none font-bold tracking-tighter text-white/25 transition-colors duration-300 select-none group-hover:text-white/40 sm:text-[84px] lg:text-[104px]"
+                >
+                  {AI_SERVICE.number}
+                </span>
+
+                {/* Subtle Geometric Neural Lattice */}
+                <svg
+                  viewBox="0 0 220 120"
+                  fill="none"
+                  aria-hidden="true"
+                  className="my-4 w-full max-w-[220px] transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-0.5"
+                >
+                  <path
+                    d="M24 30 L96 60 L24 92 M96 60 L156 26 M96 60 L156 94 M156 26 L198 60 L156 94"
+                    stroke="rgba(255,255,255,0.28)"
+                    strokeWidth="1.25"
+                  />
+                  {[
+                    [24, 30],
+                    [24, 92],
+                    [156, 26],
+                    [156, 94],
+                    [198, 60],
+                  ].map(([cx, cy]) => (
+                    <circle
+                      key={`${cx}-${cy}`}
+                      cx={cx}
+                      cy={cy}
+                      r="4"
+                      fill="#0052FF"
+                      stroke="rgba(255,255,255,0.65)"
+                      strokeWidth="1.5"
+                    />
+                  ))}
+                  <circle cx="96" cy="60" r="7" fill="#FFFFFF" />
+                  <circle
+                    cx="96"
+                    cy="60"
+                    r="14"
+                    stroke="rgba(255,255,255,0.35)"
+                    strokeWidth="1"
+                    strokeDasharray="3 3"
+                  />
+                </svg>
+
+                <a
+                  href="#contact"
+                  aria-label={`Explore ${AI_SERVICE.title}`}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-white transition-opacity hover:opacity-85"
+                >
+                  <span>Discuss AI project</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+                </a>
+              </div>
+            </div>
+          </motion.article>
+
+          {/* 02: SOFTWARE DEVELOPMENT — Soft Lavender (Oversized Number Top + Stacked Systems Motif) */}
+          <motion.article
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.45,
+              delay: 0.06,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#EDE9FE] p-7 text-neutral-950 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(124,58,237,0.12)] sm:p-9 md:col-span-1 lg:col-span-4 lg:p-9 dark:bg-[#E4DDFF] dark:ring-white/10"
+          >
+            {/* Top: Oversized Number + Layered Architecture Graphic */}
+            <div className="flex items-start justify-between gap-4">
+              <span
+                aria-hidden="true"
+                className="font-mono text-[56px] leading-none font-bold tracking-tighter text-violet-950/20 transition-colors duration-300 select-none group-hover:text-violet-950/35 sm:text-[68px]"
+              >
+                {SOFTWARE_SERVICE.number}
+              </span>
+
+              <svg
+                viewBox="0 0 96 64"
+                fill="none"
+                aria-hidden="true"
+                className="h-14 w-24 shrink-0 transition-transform duration-500 group-hover:-translate-y-1"
+              >
+                <rect
+                  x="12"
+                  y="8"
+                  width="72"
+                  height="12"
+                  rx="2.5"
+                  stroke="#4C1D95"
+                  strokeOpacity="0.45"
+                  strokeWidth="1.4"
+                />
+                <rect
+                  x="6"
+                  y="26"
+                  width="72"
+                  height="12"
+                  rx="2.5"
+                  fill="#4C1D95"
+                  fillOpacity="0.12"
+                  stroke="#4C1D95"
+                  strokeOpacity="0.6"
+                  strokeWidth="1.4"
+                />
+                <rect
+                  x="18"
+                  y="44"
+                  width="72"
+                  height="12"
+                  rx="2.5"
+                  stroke="#4C1D95"
+                  strokeOpacity="0.45"
+                  strokeWidth="1.4"
+                />
+              </svg>
+            </div>
+
+            {/* Bottom: Title, Description, Offerings & Clean Link */}
+            <div className="mt-10">
+              <h3 className="text-2xl leading-[1.15] font-bold tracking-tight text-neutral-950 sm:text-3xl">
+                {SOFTWARE_SERVICE.title}
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-neutral-700">
+                {SOFTWARE_SERVICE.description}
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-violet-950/15 pt-4 text-xs font-medium text-neutral-700">
+                {SOFTWARE_SERVICE.offerings.map((item, idx) => (
+                  <span key={item} className="inline-flex items-center gap-3">
+                    <span>{item}</span>
+                    {idx < SOFTWARE_SERVICE.offerings.length - 1 && (
+                      <span aria-hidden="true" className="text-violet-950/30">
+                        /
+                      </span>
+                    )}
+                  </span>
+                ))}
+              </div>
+
+              <a
+                href="#contact"
+                aria-label={`Explore ${SOFTWARE_SERVICE.title}`}
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-950"
+              >
+                <span>Build systems</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+          </motion.article>
+
+          {/* 03: WEB DEVELOPMENT — Warm Yellow (Split Header Band + Wireframe Grid Motif + Corner Number) */}
+          <motion.article
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.45,
+              delay: 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#FFBE0B] p-7 text-neutral-950 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(245,180,0,0.22)] sm:p-9 md:col-span-1 lg:col-span-5 lg:p-9 dark:bg-[#F5B700] dark:ring-white/10"
+          >
+            {/* Top: Title + Inline Arrow (Heading at Top!) */}
+            <div className="flex items-start justify-between gap-4 border-b border-neutral-950/15 pb-5">
+              <h3 className="text-2xl leading-[1.12] font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[34px]">
+                {WEB_SERVICE.title}
+              </h3>
+              <a
+                href="#contact"
+                aria-label={`Explore ${WEB_SERVICE.title}`}
+                className="mt-1 inline-flex shrink-0 items-center text-neutral-950 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              >
+                <ArrowUpRight className="h-6 w-6" />
+              </a>
+            </div>
+
+            {/* Middle: Abstract Browser Wireframe Geometry + Oversized Number */}
+            <div className="my-6 flex items-center justify-between gap-4">
+              <svg
+                viewBox="0 0 156 84"
+                fill="none"
+                aria-hidden="true"
+                className="h-20 w-40 shrink-0 transition-transform duration-500 group-hover:translate-x-1"
+              >
+                <rect
+                  x="2"
+                  y="2"
+                  width="152"
+                  height="80"
+                  rx="6"
+                  stroke="#171717"
+                  strokeOpacity="0.45"
+                  strokeWidth="1.4"
+                />
+                <line
+                  x1="2"
+                  y1="18"
+                  x2="154"
+                  y2="18"
+                  stroke="#171717"
+                  strokeOpacity="0.35"
+                  strokeWidth="1.2"
+                />
+                <circle cx="13" cy="10" r="2" fill="#171717" fillOpacity="0.5" />
+                <circle cx="21" cy="10" r="2" fill="#171717" fillOpacity="0.5" />
+                <rect
+                  x="12"
+                  y="28"
+                  width="54"
+                  height="42"
+                  rx="3"
+                  fill="#171717"
+                  fillOpacity="0.1"
+                  stroke="#171717"
+                  strokeOpacity="0.35"
+                />
+                <rect
+                  x="76"
+                  y="28"
+                  width="66"
+                  height="18"
+                  rx="3"
+                  stroke="#171717"
+                  strokeOpacity="0.35"
+                />
+                <rect
+                  x="76"
+                  y="52"
+                  width="66"
+                  height="18"
+                  rx="3"
+                  stroke="#171717"
+                  strokeOpacity="0.35"
+                />
+              </svg>
+
+              <span
+                aria-hidden="true"
+                className="font-mono text-[60px] leading-none font-bold tracking-tighter text-neutral-950/20 transition-colors duration-300 select-none group-hover:text-neutral-950/35 sm:text-[74px]"
+              >
+                {WEB_SERVICE.number}
+              </span>
+            </div>
+
+            {/* Bottom: Description + Clean Offerings */}
+            <div>
+              <p className="text-base leading-relaxed text-neutral-900/85 sm:text-[17px]">
+                {WEB_SERVICE.description}
+              </p>
+              <p className="mt-4 text-xs font-semibold tracking-wide text-neutral-950/70">
+                {WEB_SERVICE.offerings.join("  ·  ")}
+              </p>
+            </div>
+          </motion.article>
+
+          {/* 04: MOBILE APP DEVELOPMENT — Warm Cream (Horizontal Split: Blueprint Left + Content Right) */}
+          <motion.article
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.45,
+              delay: 0.12,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#FFF6E0] p-7 text-neutral-950 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(180,130,20,0.12)] sm:p-9 md:col-span-2 lg:col-span-7 lg:p-10 dark:bg-[#F5EAD0] dark:ring-white/10"
+          >
+            <div className="grid h-full grid-cols-1 items-center gap-8 sm:grid-cols-12">
+              {/* Left: Dual Device Geometric Wireframe + Oversized Number */}
+              <div className="flex items-center justify-between gap-4 sm:col-span-5 sm:flex-col sm:items-start">
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-[60px] leading-none font-bold tracking-tighter text-amber-950/20 transition-colors duration-300 select-none group-hover:text-amber-950/35 sm:text-[76px]"
+                >
+                  {MOBILE_SERVICE.number}
+                </span>
+
+                <svg
+                  viewBox="0 0 140 120"
+                  fill="none"
+                  aria-hidden="true"
+                  className="h-28 w-36 shrink-0 transition-transform duration-500 group-hover:scale-[1.03]"
+                >
+                  {/* Rear Device Silhouette */}
+                  <rect
+                    x="14"
+                    y="16"
+                    width="56"
+                    height="92"
+                    rx="9"
+                    stroke="#78350F"
+                    strokeOpacity="0.35"
+                    strokeWidth="1.4"
+                  />
+                  {/* Front Device Silhouette */}
+                  <rect
+                    x="56"
+                    y="10"
+                    width="62"
+                    height="100"
+                    rx="10"
+                    fill="#FFF6E0"
+                    stroke="#78350F"
+                    strokeOpacity="0.65"
+                    strokeWidth="1.5"
+                  />
+                  <line
+                    x1="78"
+                    y1="18"
+                    x2="96"
+                    y2="18"
+                    stroke="#78350F"
+                    strokeOpacity="0.45"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <rect
+                    x="66"
+                    y="30"
+                    width="42"
+                    height="24"
+                    rx="3"
+                    fill="#B45309"
+                    fillOpacity="0.14"
+                    stroke="#78350F"
+                    strokeOpacity="0.35"
+                  />
+                  <line
+                    x1="66"
+                    y1="66"
+                    x2="104"
+                    y2="66"
+                    stroke="#78350F"
+                    strokeOpacity="0.4"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1="66"
+                    y1="76"
+                    x2="94"
+                    y2="76"
+                    stroke="#78350F"
+                    strokeOpacity="0.28"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+
+              {/* Right: Heading, Description, Capabilities & Action */}
+              <div className="flex h-full flex-col justify-between sm:col-span-7">
+                <div>
+                  <h3 className="text-2xl leading-[1.12] font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[36px]">
+                    {MOBILE_SERVICE.title}
+                  </h3>
+                  <p className="mt-3 text-base leading-relaxed text-neutral-700 sm:text-[17px]">
+                    {MOBILE_SERVICE.description}
+                  </p>
+                </div>
+
+                <div className="mt-8 border-t border-amber-950/15 pt-5">
+                  <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-medium text-neutral-700 sm:text-sm">
+                    {MOBILE_SERVICE.offerings.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <a
+                    href="#contact"
+                    aria-label={`Explore ${MOBILE_SERVICE.title}`}
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-amber-950"
+                  >
+                    <span>Launch mobile app</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </motion.article>
+
+          {/* 05: UI/UX & PRODUCT DESIGN — Mint Green (Full-Width 3-Zone Editorial Showcase) */}
+          <motion.article
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.45,
+              delay: 0.14,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="group relative overflow-hidden rounded-3xl bg-[#E5F5EC] p-7 text-neutral-950 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(21,128,61,0.12)] sm:p-9 md:col-span-2 lg:col-span-12 lg:p-10 dark:bg-[#D6EFE1] dark:ring-white/10"
+          >
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              {/* Zone 1: Oversized Index Number */}
+              <div className="flex items-baseline justify-between lg:col-span-2 lg:flex-col lg:justify-center">
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-[60px] leading-none font-bold tracking-tighter text-emerald-950/20 transition-colors duration-300 select-none group-hover:text-emerald-950/35 sm:text-[76px] lg:text-[96px]"
+                >
+                  {DESIGN_SERVICE.number}
+                </span>
+                <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-emerald-900/70 uppercase lg:mt-3">
+                  Design Systems
+                </span>
+              </div>
+
+              {/* Zone 2: Primary Title, Description & CTA */}
+              <div className="lg:col-span-5">
+                <h3 className="text-2xl leading-[1.12] font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[38px]">
+                  {DESIGN_SERVICE.title}
+                </h3>
+                <p className="mt-3 max-w-lg text-base leading-relaxed text-neutral-700 sm:text-[18px]">
+                  {DESIGN_SERVICE.description}
+                </p>
+                <a
+                  href="#contact"
+                  aria-label={`Explore ${DESIGN_SERVICE.title}`}
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald-950"
+                >
+                  <span>Explore product design</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </div>
+
+              {/* Zone 3: Capabilities + Vector Bezier & Anchor Motif */}
+              <div className="flex flex-col justify-between gap-6 border-t border-emerald-950/15 pt-6 sm:flex-row sm:items-center lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-medium text-neutral-800 sm:grid-cols-1">
+                  {DESIGN_SERVICE.offerings.map((item) => (
+                    <li key={item} className="flex items-center gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-sm bg-emerald-800/60"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <svg
+                  viewBox="0 0 180 110"
+                  fill="none"
+                  aria-hidden="true"
+                  className="h-24 w-44 shrink-0 self-end transition-transform duration-500 group-hover:translate-x-1 sm:self-center"
+                >
+                  {/* Tangent Handles */}
+                  <line
+                    x1="22"
+                    y1="82"
+                    x2="64"
+                    y2="20"
+                    stroke="#065F46"
+                    strokeOpacity="0.35"
+                    strokeDasharray="3 3"
+                  />
+                  <line
+                    x1="158"
+                    y1="26"
+                    x2="112"
+                    y2="88"
+                    stroke="#065F46"
+                    strokeOpacity="0.35"
+                    strokeDasharray="3 3"
+                  />
+                  {/* Bezier Curve */}
+                  <path
+                    d="M22 82 C64 20, 112 88, 158 26"
+                    stroke="#064E3B"
+                    strokeOpacity="0.75"
+                    strokeWidth="2"
+                  />
+                  {/* Anchor Points & Pointer */}
+                  <rect
+                    x="18"
+                    y="78"
+                    width="8"
+                    height="8"
+                    fill="#E5F5EC"
+                    stroke="#064E3B"
+                    strokeWidth="1.6"
+                  />
+                  <rect
+                    x="154"
+                    y="22"
+                    width="8"
+                    height="8"
+                    fill="#E5F5EC"
+                    stroke="#064E3B"
+                    strokeWidth="1.6"
+                  />
+                  <circle cx="64" cy="20" r="3.5" fill="#065F46" />
+                  <circle
+                    cx="112"
+                    cy="88"
+                    r="3.5"
+                    fill="#E5F5EC"
+                    stroke="#065F46"
+                    strokeWidth="1.5"
+                  />
+                </svg>
+              </div>
+            </div>
+          </motion.article>
         </div>
       </div>
     </section>
