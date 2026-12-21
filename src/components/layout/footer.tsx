@@ -1,5 +1,6 @@
 import type { SVGProps } from "react";
 import { Clock, Mail, MapPin } from "lucide-react";
+import { FooterIllustration } from "@/components/layout/FooterIllustration";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 
 type SocialLink = {
@@ -105,8 +106,13 @@ const COMPANY_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="w-full overflow-x-hidden border-t border-white/10 bg-black font-sans text-white">
-      {/* Giant Full-Width Outlined Brand Wordmark */}
+    <footer className="relative w-full overflow-hidden border-t border-white/10 bg-black font-sans text-white">
+      {/* Decorative Background Cityscape Anchored at Bottom (~45-50% of footer height) */}
+      <FooterIllustration className="pointer-events-none absolute -bottom-3 left-0 z-0 h-[230px] w-full sm:-bottom-4 sm:h-[280px] md:-bottom-5 md:h-auto lg:-bottom-6" />
+
+      {/* Existing Footer Content Above Illustration */}
+      <div className="relative z-10">
+        {/* Giant Full-Width Outlined Brand Wordmark */}
       <div className="w-full overflow-hidden px-4 pt-6 pb-2 sm:px-6 sm:pt-10">
         <div className="mx-auto flex h-28 max-w-7xl items-center justify-center sm:h-40 md:h-52 lg:h-64">
           <TextHoverEffect text="IDYNTYFIERS" />
@@ -235,6 +241,7 @@ export function Footer() {
           </p>
           <p>Crafted in Asansol, India.</p>
         </div>
+      </div>
       </div>
     </footer>
   );

@@ -1,4 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { LogoLoop } from "@/components/LogoLoop";
+import Title from "@/components/Title";
 
 type TechItem = {
   name: string;
@@ -282,87 +286,65 @@ const ROW_TWO_TECH: TechItem[] = [
   },
 ];
 
-function TechIcon({ item }: { item: TechItem }) {
-  return (
-    <div
-      aria-label={item.name}
-      title={item.name}
-      className="mx-4 flex shrink-0 items-center justify-center px-2 opacity-80 transition-all duration-200 hover:scale-110 hover:opacity-100 sm:mx-8 md:mx-10"
-    >
-      {item.icon}
-    </div>
-  );
-}
+const toLoopItems = (items: TechItem[]) =>
+  items.map((item) => ({
+    node: (
+      <span title={item.name} className="inline-flex px-2">
+        {item.icon}
+      </span>
+    ),
+    title: item.name,
+    ariaLabel: item.name,
+  }));
 
-function MarqueeRow({
-  items,
-  direction,
-}: {
-  items: TechItem[];
-  direction: "left" | "right";
-}) {
-  // Duplicate twice into two equal halves (List + List per half) so -50% loops seamlessly on any viewport width.
-  const doubled = [...items, ...items];
-
-  return (
-    <div className="w-full overflow-hidden py-2 sm:py-3">
-      <div
-        className={`flex w-max will-change-transform hover:[animation-play-state:paused] ${
-          direction === "left" ? "animate-scroll-left" : "animate-scroll-right"
-        }`}
-      >
-        <div className="flex shrink-0 items-center">
-          {doubled.map((item, idx) => (
-            <TechIcon key={`a-${item.name}-${idx}`} item={item} />
-          ))}
-        </div>
-        <div aria-hidden="true" className="flex shrink-0 items-center">
-          {doubled.map((item, idx) => (
-            <TechIcon key={`b-${item.name}-${idx}`} item={item} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
+const ROW_ONE_LOGOS = toLoopItems(ROW_ONE_TECH);
+const ROW_TWO_LOGOS = toLoopItems(ROW_TWO_TECH);
 
 export function TechStack() {
   return (
     <section
       id="tech-stack"
-      className="w-full overflow-hidden bg-black py-16 sm:py-24 md:py-32"
+      className="w-full overflow-hidden bg-[#080808] px-4 py-16 sm:px-6 sm:py-24 md:py-32 lg:px-8"
     >
-      {/* Centered Header */}
-      <div className="mx-auto max-w-3xl px-6 text-center">
-        <p className="text-xs font-semibold tracking-widest text-orange-500 uppercase">
-          Built With Modern Tools
-        </p>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-          Our Tech Stack
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-base text-zinc-400 md:text-lg">
-          Powered by industry-leading technologies.
-        </p>
+      <div className="mx-auto max-w-7xl">
+        {/* Section Header */}
+        <Title
+          eyebrow="BUILT WITH MODERN TOOLS"
+          heading="Our Tech Stack"
+          description="Powered by industry-leading technologies."
+        />
       </div>
 
-      {/* Marquee Container with Edge Fade */}
-      <div className="relative mx-auto mt-10 max-w-7xl overflow-hidden px-4 py-3 sm:mt-14 sm:px-6 sm:py-4">
-        {/* Left & Right Edge Gradient Masks */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-black to-transparent sm:w-28"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-black to-transparent sm:w-28"
+      {/* LogoLoop Marquee Rows */}
+      <div className="mx-auto mt-10 max-w-7xl py-3 sm:mt-14 sm:py-4">
+        <LogoLoop
+          logos={ROW_ONE_LOGOS}
+          speed={55}
+          direction="left"
+          logoHeight={64}
+          gap={56}
+          hoverSpeed={0}
+          scaleOnHover
+          fadeOut
+          fadeOutWidth={0.12}
+          labels="none"
+          ariaLabel="Core technologies"
         />
 
-        {/* Row 1: Scrolls Left */}
-        <MarqueeRow items={ROW_ONE_TECH} direction="left" />
-
-        {/* Row 2: Scrolls Right */}
         <div className="mt-6 sm:mt-12">
-          <MarqueeRow items={ROW_TWO_TECH} direction="right" />
+          <LogoLoop
+            logos={ROW_TWO_LOGOS}
+            speed={55}
+            direction="right"
+            logoHeight={64}
+            gap={56}
+            hoverSpeed={0}
+            scaleOnHover
+            fadeOut
+            fadeOutWidth={0.12}
+            labels="none"
+            ariaLabel="Tools and platforms"
+          />
         </div>
       </div>
     </section>
