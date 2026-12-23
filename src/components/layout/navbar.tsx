@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   MobileNav,
   MobileNavHeader,
@@ -23,6 +24,13 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const prefix = pathname === "/" ? "" : "/";
+  const navItems = NAV_ITEMS.map((item) => ({
+    ...item,
+    link: `${prefix}${item.link}`,
+  }));
+  const contactHref = `${prefix}#contact`;
 
   const closeMenu = () => setIsMobileMenuOpen(false);
 
@@ -31,9 +39,9 @@ export function Navbar() {
       {/* Desktop Navigation */}
       <NavBody>
         <NavbarLogo />
-        <NavItems items={NAV_ITEMS} />
+        <NavItems items={navItems} />
         <div className="flex shrink-0 items-center gap-2">
-          <NavbarButton href="#contact" variant="primary">
+          <NavbarButton href={contactHref} variant="primary">
             Start a Project
           </NavbarButton>
         </div>
@@ -54,7 +62,7 @@ export function Navbar() {
             aria-label="Mobile navigation"
             className="flex w-full flex-col gap-1"
           >
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <a
                 key={`mobile-link-${item.link}`}
                 href={item.link}
@@ -68,7 +76,7 @@ export function Navbar() {
 
           <div className="mt-2 border-t border-neutral-800 pt-3">
             <NavbarButton
-              href="#contact"
+              href={contactHref}
               onClick={closeMenu}
               variant="primary"
               className="w-full"

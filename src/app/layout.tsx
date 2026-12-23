@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Space_Grotesk } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
@@ -43,6 +44,7 @@ export default function RootLayout({
         <noscript>
           <style>{`[data-text-reveal] { opacity: 1 !important; transform: none !important; }`}</style>
         </noscript>
+        <SmoothScroll />
         <Navbar />
         <div className="flex-1 pt-20">{children}</div>
         <Footer />

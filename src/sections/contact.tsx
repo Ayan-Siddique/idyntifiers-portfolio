@@ -7,8 +7,8 @@ import {
   ArrowUpRight,
   Check,
   CheckCircle2,
-  Loader2,
 } from "lucide-react";
+import FoldSend from "@/components/FoldSend";
 import Title from "@/components/Title";
 import {
   EDITORIAL_EASE,
@@ -95,17 +95,18 @@ export function Contact() {
     return nextErrors;
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const submitInquiry = async () => {
     const validationErrors = validateForm();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      return;
+      setStatus({ state: "idle" });
+      throw new Error("Please complete the required fields.");
     }
 
     setErrors({});
     setStatus({ state: "submitting" });
 
+    let apiErrorHandled = false;
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -125,28 +126,41 @@ export function Contact() {
       };
 
       if (!response.ok) {
-        setStatus({
-          state: "error",
-          message:
-            data.error ||
-            "We could not submit your inquiry right now. Please email hello@idyntyfiers.com directly.",
-        });
-        return;
+        apiErrorHandled = true;
+        const errorMessage =
+          data.error ||
+          "We could not submit your inquiry right now. Please email hello@idyntyfiers.com directly.";
+        setStatus({ state: "error", message: errorMessage });
+        throw new Error(errorMessage);
       }
+    } catch (error) {
+      if (!apiErrorHandled) {
+        const networkMessage =
+          "Network error while sending your inquiry. Please email hello@idyntyfiers.com directly.";
+        setStatus({ state: "error", message: networkMessage });
+        throw new Error(networkMessage);
+      }
+      throw error;
+    }
+  };
 
-      setStatus({ state: "success" });
-      setSelectedServices([]);
-      setMessage("");
-      setName("");
-      setEmail("");
-      setCompany("");
-      setConsent(false);
+  const handleSuccess = () => {
+    setStatus({ state: "success" });
+    setSelectedServices([]);
+    setMessage("");
+    setName("");
+    setEmail("");
+    setCompany("");
+    setConsent(false);
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    try {
+      await submitInquiry();
+      handleSuccess();
     } catch {
-      setStatus({
-        state: "error",
-        message:
-          "Network error while sending your inquiry. Please email hello@idyntyfiers.com directly.",
-      });
+      // Field or submission error state is already set inside submitInquiry.
     }
   };
 
@@ -629,30 +643,22 @@ export function Contact() {
               )}
 
               {/* Submit Button */}
-              <div className="mt-8">
-                <button
-                  type="submit"
-                  disabled={status.state === "submitting"}
-                  className="group inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-[#FF7900] px-6 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e56d00] hover:shadow-[0_14px_34px_rgba(255,121,0,0.28)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7900] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111111] disabled:cursor-not-allowed disabled:opacity-65 disabled:hover:translate-y-0 sm:text-base motion-reduce:transition-none motion-reduce:transform-none"
-                >
-                  {status.state === "submitting" ? (
-                    <>
-                      <Loader2
-                        aria-hidden="true"
-                        className="h-4 w-4 animate-spin"
-                      />
-                      <span>Sending Inquiry...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Let&apos;s Talk About Your Project</span>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                      />
-                    </>
-                  )}
-                </button>
+              <div className="mt-8 flex justify-start">
+                <FoldSend
+                  onSend={submitInquiry}
+                  onSuccess={handleSuccess}
+                  label="Let's Talk About Your Project"
+                  pendingLabel="Sending"
+                  successLabel="Sent"
+                  retryLabel="Try again"
+                  background="#FF7900"
+                  color="#FFFFFF"
+                  successColor="#FFFFFF"
+                  errorColor="#FFFFFF"
+                  width={304}
+                  height={54}
+                  radius={16}
+                />
               </div>
             </form>
           </motion.div>

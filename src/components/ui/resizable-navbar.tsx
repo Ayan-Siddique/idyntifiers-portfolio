@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import {
   AnimatePresence,
@@ -240,9 +241,10 @@ export const MobileNavToggle = ({
 };
 
 export const NavbarLogo = ({ onClick }: { onClick?: () => void }) => {
+  const pathname = usePathname();
   return (
     <a
-      href="#hero"
+      href={pathname === "/" ? "#hero" : "/#hero"}
       onClick={onClick}
       className="relative z-20 flex shrink-0 items-center gap-2.5 py-1 text-sm font-medium text-white"
     >
