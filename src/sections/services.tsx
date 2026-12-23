@@ -1,8 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Title from "@/components/Title";
+import {
+  EDITORIAL_EASE,
+  RevealText,
+  VIEWPORT_ONCE,
+} from "@/components/ui/text-reveal";
 
 type ServiceData = {
   number: string;
@@ -62,6 +67,13 @@ const DESIGN_SERVICE: ServiceData = {
 };
 
 export function Services() {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const cardInitial = prefersReducedMotion
+    ? { opacity: 1, y: 0 }
+    : { opacity: 0, y: 18 };
+  const staggerDelay = (base: number, step = 0.04) =>
+    prefersReducedMotion ? 0 : base + step;
+
   return (
     <section
       id="services"
@@ -83,35 +95,47 @@ export function Services() {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
           {/* 01: ARTIFICIAL INTELLIGENCE & ML — Electric Blue (Horizontal Feature Split, Title Top-Left) */}
           <motion.article
-            initial={{ opacity: 0, y: 18 }}
+            initial={cardInitial}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
             className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#0052FF] p-7 text-white ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(0,82,255,0.24)] sm:p-9 md:col-span-2 lg:col-span-8 lg:p-10 dark:bg-[#004AE0] dark:ring-white/10"
           >
             <div className="relative z-10 grid h-full grid-cols-1 gap-8 md:grid-cols-12 md:items-stretch">
               {/* Left: Primary Focus Title, Description, Structured Offerings */}
               <div className="flex flex-col justify-between md:col-span-7">
                 <div>
-                  <span className="inline-block font-mono text-xs font-semibold tracking-[0.2em] text-blue-100/80 uppercase">
-                    Intelligence &amp; Automation
-                  </span>
-                  <h3 className="mt-3 text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-4xl lg:text-[42px]">
-                    {AI_SERVICE.title}
-                  </h3>
-                  <p className="mt-4 max-w-md text-base leading-relaxed text-blue-50/90 sm:text-lg">
-                    {AI_SERVICE.description}
-                  </p>
+                  <RevealText delay={0.04} yOffset={8}>
+                    <span className="inline-block font-mono text-xs font-semibold tracking-[0.2em] text-blue-100/80 uppercase">
+                      Intelligence &amp; Automation
+                    </span>
+                  </RevealText>
+                  <RevealText delay={0.1} yOffset={10}>
+                    <h3 className="mt-3 text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-4xl lg:text-[42px]">
+                      {AI_SERVICE.title}
+                    </h3>
+                  </RevealText>
+                  <RevealText delay={0.16} yOffset={10}>
+                    <p className="mt-4 max-w-md text-base leading-relaxed text-blue-50/90 sm:text-lg">
+                      {AI_SERVICE.description}
+                    </p>
+                  </RevealText>
                 </div>
 
                 <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-white/20 pt-5 text-xs font-medium text-blue-50/90 sm:text-sm">
-                  {AI_SERVICE.offerings.map((item) => (
-                    <li key={item} className="flex items-center gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="h-1 w-1 rounded-full bg-white/80"
-                      />
-                      <span>{item}</span>
+                  {AI_SERVICE.offerings.map((item, idx) => (
+                    <li key={item}>
+                      <RevealText
+                        delay={staggerDelay(0.2, idx * 0.04)}
+                        yOffset={6}
+                        className="flex items-center gap-2"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="h-1 w-1 rounded-full bg-white/80"
+                        />
+                        <span>{item}</span>
+                      </RevealText>
                     </li>
                   ))}
                 </ul>
@@ -180,13 +204,13 @@ export function Services() {
 
           {/* 02: SOFTWARE DEVELOPMENT — Soft Lavender (Oversized Number Top + Stacked Systems Motif) */}
           <motion.article
-            initial={{ opacity: 0, y: 18 }}
+            initial={cardInitial}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={VIEWPORT_ONCE}
             transition={{
               duration: 0.45,
-              delay: 0.06,
-              ease: [0.22, 1, 0.36, 1],
+              delay: prefersReducedMotion ? 0 : 0.06,
+              ease: EDITORIAL_EASE,
             }}
             className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#EDE9FE] p-7 text-neutral-950 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(124,58,237,0.12)] sm:p-9 md:col-span-1 lg:col-span-4 lg:p-9 dark:bg-[#E4DDFF] dark:ring-white/10"
           >
@@ -242,54 +266,64 @@ export function Services() {
 
             {/* Bottom: Title, Description, Offerings & Clean Link */}
             <div className="mt-10">
-              <h3 className="text-2xl leading-[1.15] font-bold tracking-tight text-neutral-950 sm:text-3xl">
-                {SOFTWARE_SERVICE.title}
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-neutral-700">
-                {SOFTWARE_SERVICE.description}
-              </p>
+              <RevealText delay={0.08} yOffset={10}>
+                <h3 className="text-2xl leading-[1.15] font-bold tracking-tight text-neutral-950 sm:text-3xl">
+                  {SOFTWARE_SERVICE.title}
+                </h3>
+              </RevealText>
+              <RevealText delay={0.14} yOffset={10}>
+                <p className="mt-3 text-base leading-relaxed text-neutral-700">
+                  {SOFTWARE_SERVICE.description}
+                </p>
+              </RevealText>
 
-              <div className="mt-6 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-violet-950/15 pt-4 text-xs font-medium text-neutral-700">
-                {SOFTWARE_SERVICE.offerings.map((item, idx) => (
-                  <span key={item} className="inline-flex items-center gap-3">
-                    <span>{item}</span>
-                    {idx < SOFTWARE_SERVICE.offerings.length - 1 && (
-                      <span aria-hidden="true" className="text-violet-950/30">
-                        /
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </div>
+              <RevealText delay={0.2} yOffset={8}>
+                <div className="mt-6 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-violet-950/15 pt-4 text-xs font-medium text-neutral-700">
+                  {SOFTWARE_SERVICE.offerings.map((item, idx) => (
+                    <span key={item} className="inline-flex items-center gap-3">
+                      <span>{item}</span>
+                      {idx < SOFTWARE_SERVICE.offerings.length - 1 && (
+                        <span aria-hidden="true" className="text-violet-950/30">
+                          /
+                        </span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </RevealText>
 
-              <a
-                href="#contact"
-                aria-label={`Explore ${SOFTWARE_SERVICE.title}`}
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-950"
-              >
-                <span>Build systems</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+              <RevealText delay={0.26} yOffset={8}>
+                <a
+                  href="#contact"
+                  aria-label={`Explore ${SOFTWARE_SERVICE.title}`}
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-950"
+                >
+                  <span>Build systems</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </RevealText>
             </div>
           </motion.article>
 
           {/* 03: WEB DEVELOPMENT — Warm Yellow (Split Header Band + Wireframe Grid Motif + Corner Number) */}
           <motion.article
-            initial={{ opacity: 0, y: 18 }}
+            initial={cardInitial}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={VIEWPORT_ONCE}
             transition={{
               duration: 0.45,
-              delay: 0.08,
-              ease: [0.22, 1, 0.36, 1],
+              delay: prefersReducedMotion ? 0 : 0.08,
+              ease: EDITORIAL_EASE,
             }}
             className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#FFBE0B] p-7 text-neutral-950 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(245,180,0,0.22)] sm:p-9 md:col-span-1 lg:col-span-5 lg:p-9 dark:bg-[#F5B700] dark:ring-white/10"
           >
             {/* Top: Title + Inline Arrow (Heading at Top!) */}
             <div className="flex items-start justify-between gap-4 border-b border-neutral-950/15 pb-5">
-              <h3 className="text-2xl leading-[1.12] font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[34px]">
-                {WEB_SERVICE.title}
-              </h3>
+              <RevealText delay={0.08} yOffset={10}>
+                <h3 className="text-2xl leading-[1.12] font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[34px]">
+                  {WEB_SERVICE.title}
+                </h3>
+              </RevealText>
               <a
                 href="#contact"
                 aria-label={`Explore ${WEB_SERVICE.title}`}
@@ -369,24 +403,28 @@ export function Services() {
 
             {/* Bottom: Description + Clean Offerings */}
             <div>
-              <p className="text-base leading-relaxed text-neutral-900/85 sm:text-[17px]">
-                {WEB_SERVICE.description}
-              </p>
-              <p className="mt-4 text-xs font-semibold tracking-wide text-neutral-950/70">
-                {WEB_SERVICE.offerings.join("  ·  ")}
-              </p>
+              <RevealText delay={0.14} yOffset={10}>
+                <p className="text-base leading-relaxed text-neutral-900/85 sm:text-[17px]">
+                  {WEB_SERVICE.description}
+                </p>
+              </RevealText>
+              <RevealText delay={0.22} yOffset={8}>
+                <p className="mt-4 text-xs font-semibold tracking-wide text-neutral-950/70">
+                  {WEB_SERVICE.offerings.join("  ·  ")}
+                </p>
+              </RevealText>
             </div>
           </motion.article>
 
           {/* 04: MOBILE APP DEVELOPMENT — Warm Cream (Horizontal Split: Blueprint Left + Content Right) */}
           <motion.article
-            initial={{ opacity: 0, y: 18 }}
+            initial={cardInitial}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={VIEWPORT_ONCE}
             transition={{
               duration: 0.45,
-              delay: 0.12,
-              ease: [0.22, 1, 0.36, 1],
+              delay: prefersReducedMotion ? 0 : 0.12,
+              ease: EDITORIAL_EASE,
             }}
             className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#FFF6E0] p-7 text-neutral-950 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(180,130,20,0.12)] sm:p-9 md:col-span-2 lg:col-span-7 lg:p-10 dark:bg-[#F5EAD0] dark:ring-white/10"
           >
@@ -476,28 +514,41 @@ export function Services() {
               {/* Right: Heading, Description, Capabilities & Action */}
               <div className="flex h-full flex-col justify-between sm:col-span-7">
                 <div>
-                  <h3 className="text-2xl leading-[1.12] font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[36px]">
-                    {MOBILE_SERVICE.title}
-                  </h3>
-                  <p className="mt-3 text-base leading-relaxed text-neutral-700 sm:text-[17px]">
-                    {MOBILE_SERVICE.description}
-                  </p>
+                  <RevealText delay={0.1} yOffset={10}>
+                    <h3 className="text-2xl leading-[1.12] font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[36px]">
+                      {MOBILE_SERVICE.title}
+                    </h3>
+                  </RevealText>
+                  <RevealText delay={0.16} yOffset={10}>
+                    <p className="mt-3 text-base leading-relaxed text-neutral-700 sm:text-[17px]">
+                      {MOBILE_SERVICE.description}
+                    </p>
+                  </RevealText>
                 </div>
 
                 <div className="mt-8 border-t border-amber-950/15 pt-5">
                   <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-medium text-neutral-700 sm:text-sm">
-                    {MOBILE_SERVICE.offerings.map((item) => (
-                      <li key={item}>{item}</li>
+                    {MOBILE_SERVICE.offerings.map((item, idx) => (
+                      <li key={item}>
+                        <RevealText
+                          delay={staggerDelay(0.22, idx * 0.04)}
+                          yOffset={6}
+                        >
+                          {item}
+                        </RevealText>
+                      </li>
                     ))}
                   </ul>
-                  <a
-                    href="#contact"
-                    aria-label={`Explore ${MOBILE_SERVICE.title}`}
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-amber-950"
-                  >
-                    <span>Launch mobile app</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
-                  </a>
+                  <RevealText delay={0.34} yOffset={8}>
+                    <a
+                      href="#contact"
+                      aria-label={`Explore ${MOBILE_SERVICE.title}`}
+                      className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-amber-950"
+                    >
+                      <span>Launch mobile app</span>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+                    </a>
+                  </RevealText>
                 </div>
               </div>
             </div>
@@ -505,13 +556,13 @@ export function Services() {
 
           {/* 05: UI/UX & PRODUCT DESIGN — Mint Green (Full-Width 3-Zone Editorial Showcase) */}
           <motion.article
-            initial={{ opacity: 0, y: 18 }}
+            initial={cardInitial}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={VIEWPORT_ONCE}
             transition={{
               duration: 0.45,
-              delay: 0.14,
-              ease: [0.22, 1, 0.36, 1],
+              delay: prefersReducedMotion ? 0 : 0.14,
+              ease: EDITORIAL_EASE,
             }}
             className="group relative overflow-hidden rounded-3xl bg-[#E5F5EC] p-7 text-neutral-950 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(21,128,61,0.12)] sm:p-9 md:col-span-2 lg:col-span-12 lg:p-10 dark:bg-[#D6EFE1] dark:ring-white/10"
           >
@@ -531,32 +582,44 @@ export function Services() {
 
               {/* Zone 2: Primary Title, Description & CTA */}
               <div className="lg:col-span-5">
-                <h3 className="text-2xl leading-[1.12] font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[38px]">
-                  {DESIGN_SERVICE.title}
-                </h3>
-                <p className="mt-3 max-w-lg text-base leading-relaxed text-neutral-700 sm:text-[18px]">
-                  {DESIGN_SERVICE.description}
-                </p>
-                <a
-                  href="#contact"
-                  aria-label={`Explore ${DESIGN_SERVICE.title}`}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald-950"
-                >
-                  <span>Explore product design</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
+                <RevealText delay={0.1} yOffset={10}>
+                  <h3 className="text-2xl leading-[1.12] font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[38px]">
+                    {DESIGN_SERVICE.title}
+                  </h3>
+                </RevealText>
+                <RevealText delay={0.16} yOffset={10}>
+                  <p className="mt-3 max-w-lg text-base leading-relaxed text-neutral-700 sm:text-[18px]">
+                    {DESIGN_SERVICE.description}
+                  </p>
+                </RevealText>
+                <RevealText delay={0.24} yOffset={8}>
+                  <a
+                    href="#contact"
+                    aria-label={`Explore ${DESIGN_SERVICE.title}`}
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald-950"
+                  >
+                    <span>Explore product design</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </RevealText>
               </div>
 
               {/* Zone 3: Capabilities + Vector Bezier & Anchor Motif */}
               <div className="flex flex-col justify-between gap-6 border-t border-emerald-950/15 pt-6 sm:flex-row sm:items-center lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
                 <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-medium text-neutral-800 sm:grid-cols-1">
-                  {DESIGN_SERVICE.offerings.map((item) => (
-                    <li key={item} className="flex items-center gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-sm bg-emerald-800/60"
-                      />
-                      <span>{item}</span>
+                  {DESIGN_SERVICE.offerings.map((item, idx) => (
+                    <li key={item}>
+                      <RevealText
+                        delay={staggerDelay(0.22, idx * 0.04)}
+                        yOffset={6}
+                        className="flex items-center gap-2.5"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-sm bg-emerald-800/60"
+                        />
+                        <span>{item}</span>
+                      </RevealText>
                     </li>
                   ))}
                 </ul>

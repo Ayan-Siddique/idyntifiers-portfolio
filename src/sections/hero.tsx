@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Mail, Sparkles } from "lucide-react";
 import { BackgroundLines } from "@/components/ui/background-lines";
 import {
@@ -8,8 +8,15 @@ import {
   ExpandableScreenContent,
   ExpandableScreenTrigger,
 } from "@/components/ui/expandable-screen";
+import {
+  EDITORIAL_EASE,
+  RevealText,
+  SplitTextReveal,
+} from "@/components/ui/text-reveal";
 
 export function Hero() {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+
   return (
     <section id="hero" className="-mt-20 w-full bg-black">
       <ExpandableScreen
@@ -19,42 +26,75 @@ export function Hero() {
         animationDuration={0.35}
       >
         <BackgroundLines className="flex min-h-screen flex-col items-center justify-center bg-black px-4 pt-28 pb-16 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
-            className="relative z-10 mx-auto flex max-w-5xl flex-col items-center text-center"
-          >
+          <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center text-center">
             {/* Top Tagline */}
-            <p className="text-xs font-semibold tracking-widest text-orange-500 uppercase sm:text-sm">
-              INNOVATE. BUILD. SCALE.
-            </p>
+            <RevealText immediate delay={0.04} yOffset={8} duration={0.42}>
+              <p className="text-xs font-semibold tracking-widest text-orange-500 uppercase sm:text-sm">
+                INNOVATE. BUILD. SCALE.
+              </p>
+            </RevealText>
 
             {/* Main Headline */}
             <h1 className="mt-5 text-center text-2xl leading-tight font-bold tracking-tight text-white sm:text-5xl md:text-7xl lg:text-6xl">
-              We Build Software That{" "}
-              <span className="inline-block rounded-md border border-white/20 bg-white/5 px-2 py-1 shadow-[0_0_25px_rgba(255,255,255,0.08)] md:px-4">
+              <SplitTextReveal
+                text="We Build Software That"
+                immediate
+                delay={0.1}
+                stagger={0.035}
+              />{" "}
+              <motion.span
+                data-text-reveal=""
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 12 }
+                }
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.45,
+                  delay: prefersReducedMotion ? 0 : 0.25,
+                  ease: EDITORIAL_EASE,
+                }}
+                className="inline-block rounded-md border border-white/20 bg-white/5 px-2 py-1 shadow-[0_0_25px_rgba(255,255,255,0.08)] md:px-4"
+              >
                 Companies
-              </span>{" "}
-              Love To Scale!
+              </motion.span>{" "}
+              <SplitTextReveal
+                text="Love To Scale!"
+                immediate
+                delay={0.3}
+                stagger={0.035}
+              />
             </h1>
 
             {/* Sub-headline */}
-            <p className="mx-auto mt-6 max-w-2xl text-center text-base leading-relaxed text-zinc-400 sm:text-lg md:text-lg">
-              A modern tech startup specializing in full-stack web development,
-              scalable MERN solutions, and intuitive UI/UX design.
-            </p>
+            <RevealText immediate delay={0.42} yOffset={12} duration={0.48}>
+              <p className="mx-auto mt-6 max-w-2xl text-center text-base leading-relaxed text-zinc-400 sm:text-lg md:text-lg">
+                A modern tech startup specializing in full-stack web
+                development, scalable MERN solutions, and intuitive UI/UX
+                design.
+              </p>
+            </RevealText>
 
             {/* Social Proof / Trust Line */}
-            <p className="mt-8 inline-flex items-center justify-center gap-2 text-center text-xs text-zinc-500 sm:text-sm">
-              <Sparkles className="h-4 w-4 shrink-0 text-orange-500/80" />
-              <span>
-                Empowering founders and businesses to build their next big idea.
-              </span>
-            </p>
+            <RevealText immediate delay={0.52} yOffset={10} duration={0.45}>
+              <p className="mt-8 inline-flex items-center justify-center gap-2 text-center text-xs text-zinc-500 sm:text-sm">
+                <Sparkles className="h-4 w-4 shrink-0 text-orange-500/80" />
+                <span>
+                  Empowering founders and businesses to build their next big
+                  idea.
+                </span>
+              </p>
+            </RevealText>
 
             {/* CTA Button */}
-            <div className="mt-10 flex min-h-[56px] w-full items-center justify-center">
+            <RevealText
+              immediate
+              delay={0.6}
+              yOffset={10}
+              duration={0.45}
+              className="mt-10 flex min-h-[56px] w-full items-center justify-center"
+            >
               <ExpandableScreenTrigger>
                 <button
                   type="button"
@@ -63,8 +103,8 @@ export function Hero() {
                   Start Your Project
                 </button>
               </ExpandableScreenTrigger>
-            </div>
-          </motion.div>
+            </RevealText>
+          </div>
         </BackgroundLines>
 
         <ExpandableScreenContent

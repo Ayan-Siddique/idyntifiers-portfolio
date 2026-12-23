@@ -29,6 +29,9 @@ export default function RootLayout({
       className={cn("dark", inter.variable, "font-sans", geist.variable)}
     >
       <body className="flex min-h-screen flex-col bg-black text-neutral-100 antialiased">
+        <noscript>
+          <style>{`[data-text-reveal] { opacity: 1 !important; transform: none !important; }`}</style>
+        </noscript>
         <Navbar />
         <div className="flex-1 pt-20">{children}</div>
         <Footer />

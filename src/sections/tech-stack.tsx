@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { LogoLoop } from "@/components/LogoLoop";
 import Title from "@/components/Title";
 import { getTechLogoRows } from "@/components/tech/tech-logos";
+import { RevealText } from "@/components/ui/text-reveal";
 
 
 
@@ -30,7 +31,12 @@ export function TechStack() {
       </div>
 
       {/* Two Horizontal Rows via React Bits LogoLoop */}
-      <div className="mx-auto mt-12 max-w-7xl py-6 sm:mt-16 sm:py-8">
+      <RevealText
+        delay={0.18}
+        yOffset={14}
+        duration={0.5}
+        className="mx-auto mt-12 max-w-7xl py-6 sm:mt-16 sm:py-8"
+      >
         <LogoLoop
           logos={rowOne}
           speed={55}
@@ -62,7 +68,7 @@ export function TechStack() {
             ariaLabel="Backend, Data, Design, and Delivery technologies"
           />
         </div>
-      </div>
+      </RevealText>
     </section>
   );
 }

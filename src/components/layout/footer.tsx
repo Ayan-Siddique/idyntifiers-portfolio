@@ -214,7 +214,7 @@ export function Footer() {
           <ul className="mt-4 space-y-3.5 text-sm text-zinc-400">
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
-              <span>Asansol, West Bengal, India</span>
+              <span>Bengaluru, Karnataka, India</span>
             </li>
             <li className="flex items-start gap-2.5">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
@@ -239,7 +239,7 @@ export function Footer() {
           <p>
             &copy; 2026 IDYNTYFIERS TECHNOLOGY PVT LTD. All rights reserved.
           </p>
-          <p>Crafted in Asansol, India.</p>
+          <p>Crafted in Bengaluru, India.</p>
         </div>
       </div>
       </div>

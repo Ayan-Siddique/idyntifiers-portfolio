@@ -3,6 +3,8 @@ import { Services } from "@/sections/services";
 import { TechStack } from "@/sections/tech-stack";
 import { Portfolio } from "@/sections/portfolio";
 import { About } from "@/sections/about";
+import { Approach } from "@/sections/approach";
+import { WhyIdyntyfiers } from "@/sections/why-idyntyfiers";
 import { Contact } from "@/sections/contact";
 import TextLoop from "@/components/TextLoop";
 
@@ -41,6 +43,8 @@ export default function Home() {
       <TechStack />
       <Portfolio />
       <About />
+      <Approach />
+      <WhyIdyntyfiers />
       <Contact />
     </main>
   );

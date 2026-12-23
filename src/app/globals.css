@@ -45,3 +45,12 @@ body {
 .animate-scroll-right {
   animation: scroll-right 60s linear infinite;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-text-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

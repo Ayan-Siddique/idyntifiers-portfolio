@@ -1,3 +1,3 @@
 export function Portfolio() {
-  return <section id="portfolio" className="py-20" />;
+  return <section id="portfolio" className="bg-[#080808]" />;
 }
