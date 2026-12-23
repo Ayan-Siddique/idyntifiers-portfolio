@@ -149,7 +149,7 @@ export function Approach() {
                         </span>
                         <h3
                           className={cn(
-                            "text-lg font-bold tracking-tight",
+                            "text-lg font-semibold tracking-tight",
                             isCurrent || isCompleted
                               ? "text-white"
                               : "text-zinc-400",

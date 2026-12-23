@@ -147,7 +147,7 @@ export function AboutArchitectureVisual({ activePrinciple }: AboutVisualProps) {
             y="42"
             fill="#A1A1AA"
             fontSize="9.5"
-            fontFamily="monospace"
+            fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
             letterSpacing="0.14em"
           >
             01 · PROBLEM FIRST
@@ -203,7 +203,7 @@ export function AboutArchitectureVisual({ activePrinciple }: AboutVisualProps) {
             y="144"
             fill="#D4D4D8"
             fontSize="9.5"
-            fontFamily="monospace"
+            fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
             letterSpacing="0.14em"
           >
             02 · PURPOSE
@@ -250,7 +250,7 @@ export function AboutArchitectureVisual({ activePrinciple }: AboutVisualProps) {
             y="307"
             fill="#A1A1AA"
             fontSize="9.5"
-            fontFamily="monospace"
+            fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
             letterSpacing="0.14em"
           >
             03 · DESIGNED FOR GROWTH

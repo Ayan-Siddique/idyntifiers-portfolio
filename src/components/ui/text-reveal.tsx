@@ -29,8 +29,8 @@ export function SplitTextReveal({
   text,
   className,
   delay = 0,
-  stagger = 0.035,
-  duration = 0.5,
+  stagger = 0.055,
+  duration = 0.72,
   immediate = false,
 }: SplitTextRevealProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -91,7 +91,7 @@ export function RevealText({
   children,
   className,
   delay = 0,
-  duration = 0.45,
+  duration = 0.65,
   yOffset = 12,
   immediate = false,
   ...props

@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
-import { Inter, Geist } from "next/font/google";
+import localFont from "next/font/local";
+import { Space_Grotesk } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const displayFont = localFont({
+  src: "../../public/font/display.woff2",
+  weight: "100 900",
+  variable: "--font-display",
+  display: "swap",
+});
 
-const inter = Inter({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-space-grotesk",
 });
 
 export const metadata: Metadata = {
@@ -26,7 +32,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("dark", inter.variable, "font-sans", geist.variable)}
+      className={cn(
+        "dark",
+        displayFont.variable,
+        spaceGrotesk.variable,
+        "font-sans",
+      )}
     >
       <body className="flex min-h-screen flex-col bg-black text-neutral-100 antialiased">
         <noscript>

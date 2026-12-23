@@ -197,7 +197,7 @@ export function Contact() {
             initial={revealInitial}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+            transition={{ duration: 0.62, ease: EDITORIAL_EASE }}
             className="flex flex-col gap-5 lg:col-span-5 lg:gap-6"
           >
             {/* Direct Channels Bento Card */}
@@ -353,7 +353,7 @@ export function Contact() {
                 </span>
               </RevealText>
               <RevealText delay={0.2} yOffset={10}>
-                <h3 className="mt-3 text-2xl leading-[1.15] font-bold tracking-tight text-white sm:text-[28px]">
+                <h3 className="mt-3 text-2xl leading-[1.15] font-semibold tracking-tight text-white sm:text-[28px]">
                   Bengaluru, Karnataka, India
                 </h3>
               </RevealText>
@@ -372,8 +372,8 @@ export function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
             transition={{
-              duration: 0.45,
-              delay: prefersReducedMotion ? 0 : 0.08,
+              duration: 0.62,
+              delay: prefersReducedMotion ? 0 : 0.12,
               ease: EDITORIAL_EASE,
             }}
             className="lg:col-span-7"

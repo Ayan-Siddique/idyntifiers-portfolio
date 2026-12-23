@@ -98,7 +98,7 @@ export function Services() {
             initial={cardInitial}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+            transition={{ duration: 0.62, ease: EDITORIAL_EASE }}
             className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#0052FF] p-7 text-white ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(0,82,255,0.24)] sm:p-9 md:col-span-2 lg:col-span-8 lg:p-10 dark:bg-[#004AE0] dark:ring-white/10"
           >
             <div className="relative z-10 grid h-full grid-cols-1 gap-8 md:grid-cols-12 md:items-stretch">
@@ -111,7 +111,7 @@ export function Services() {
                     </span>
                   </RevealText>
                   <RevealText delay={0.1} yOffset={10}>
-                    <h3 className="mt-3 text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-4xl lg:text-[42px]">
+                    <h3 className="mt-3 text-3xl leading-[1.1] font-semibold tracking-tight text-white sm:text-4xl lg:text-[42px]">
                       {AI_SERVICE.title}
                     </h3>
                   </RevealText>
@@ -208,8 +208,8 @@ export function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
             transition={{
-              duration: 0.45,
-              delay: prefersReducedMotion ? 0 : 0.06,
+              duration: 0.62,
+              delay: prefersReducedMotion ? 0 : 0.08,
               ease: EDITORIAL_EASE,
             }}
             className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#EDE9FE] p-7 text-neutral-950 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(124,58,237,0.12)] sm:p-9 md:col-span-1 lg:col-span-4 lg:p-9 dark:bg-[#E4DDFF] dark:ring-white/10"
@@ -267,7 +267,7 @@ export function Services() {
             {/* Bottom: Title, Description, Offerings & Clean Link */}
             <div className="mt-10">
               <RevealText delay={0.08} yOffset={10}>
-                <h3 className="text-2xl leading-[1.15] font-bold tracking-tight text-neutral-950 sm:text-3xl">
+                <h3 className="text-2xl leading-[1.15] font-semibold tracking-tight text-neutral-950 sm:text-3xl">
                   {SOFTWARE_SERVICE.title}
                 </h3>
               </RevealText>
@@ -311,8 +311,8 @@ export function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
             transition={{
-              duration: 0.45,
-              delay: prefersReducedMotion ? 0 : 0.08,
+              duration: 0.62,
+              delay: prefersReducedMotion ? 0 : 0.12,
               ease: EDITORIAL_EASE,
             }}
             className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#FFBE0B] p-7 text-neutral-950 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(245,180,0,0.22)] sm:p-9 md:col-span-1 lg:col-span-5 lg:p-9 dark:bg-[#F5B700] dark:ring-white/10"
@@ -320,7 +320,7 @@ export function Services() {
             {/* Top: Title + Inline Arrow (Heading at Top!) */}
             <div className="flex items-start justify-between gap-4 border-b border-neutral-950/15 pb-5">
               <RevealText delay={0.08} yOffset={10}>
-                <h3 className="text-2xl leading-[1.12] font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[34px]">
+                <h3 className="text-2xl leading-[1.12] font-semibold tracking-tight text-neutral-950 sm:text-3xl lg:text-[34px]">
                   {WEB_SERVICE.title}
                 </h3>
               </RevealText>
@@ -422,8 +422,8 @@ export function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
             transition={{
-              duration: 0.45,
-              delay: prefersReducedMotion ? 0 : 0.12,
+              duration: 0.62,
+              delay: prefersReducedMotion ? 0 : 0.16,
               ease: EDITORIAL_EASE,
             }}
             className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#FFF6E0] p-7 text-neutral-950 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(180,130,20,0.12)] sm:p-9 md:col-span-2 lg:col-span-7 lg:p-10 dark:bg-[#F5EAD0] dark:ring-white/10"
@@ -515,7 +515,7 @@ export function Services() {
               <div className="flex h-full flex-col justify-between sm:col-span-7">
                 <div>
                   <RevealText delay={0.1} yOffset={10}>
-                    <h3 className="text-2xl leading-[1.12] font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[36px]">
+                    <h3 className="text-2xl leading-[1.12] font-semibold tracking-tight text-neutral-950 sm:text-3xl lg:text-[36px]">
                       {MOBILE_SERVICE.title}
                     </h3>
                   </RevealText>
@@ -560,8 +560,8 @@ export function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
             transition={{
-              duration: 0.45,
-              delay: prefersReducedMotion ? 0 : 0.14,
+              duration: 0.62,
+              delay: prefersReducedMotion ? 0 : 0.2,
               ease: EDITORIAL_EASE,
             }}
             className="group relative overflow-hidden rounded-3xl bg-[#E5F5EC] p-7 text-neutral-950 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(21,128,61,0.12)] sm:p-9 md:col-span-2 lg:col-span-12 lg:p-10 dark:bg-[#D6EFE1] dark:ring-white/10"
@@ -583,7 +583,7 @@ export function Services() {
               {/* Zone 2: Primary Title, Description & CTA */}
               <div className="lg:col-span-5">
                 <RevealText delay={0.1} yOffset={10}>
-                  <h3 className="text-2xl leading-[1.12] font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[38px]">
+                  <h3 className="text-2xl leading-[1.12] font-semibold tracking-tight text-neutral-950 sm:text-3xl lg:text-[38px]">
                     {DESIGN_SERVICE.title}
                   </h3>
                 </RevealText>

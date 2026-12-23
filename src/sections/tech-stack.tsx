@@ -32,9 +32,9 @@ export function TechStack() {
 
       {/* Two Horizontal Rows via React Bits LogoLoop */}
       <RevealText
-        delay={0.18}
+        delay={0.28}
         yOffset={14}
-        duration={0.5}
+        duration={0.72}
         className="mx-auto mt-12 max-w-7xl py-6 sm:mt-16 sm:py-8"
       >
         <LogoLoop

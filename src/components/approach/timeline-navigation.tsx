@@ -83,7 +83,7 @@ export function TimelineNavigation({
                   </span>
                   <h3
                     className={cn(
-                      "text-base font-bold tracking-tight transition-all duration-300 lg:text-lg motion-reduce:transition-none",
+                      "text-base font-semibold tracking-tight transition-all duration-300 lg:text-lg motion-reduce:transition-none",
                       isCurrent
                         ? "text-white opacity-100"
                         : isCompleted

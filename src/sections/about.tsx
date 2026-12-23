@@ -106,7 +106,7 @@ export function About() {
             initial={revealInitial}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+            transition={{ duration: 0.62, ease: EDITORIAL_EASE }}
             className="lg:col-span-6"
           >
             <AboutArchitectureVisual activePrinciple={activePrinciple} />
@@ -116,7 +116,7 @@ export function About() {
           <div className="flex flex-col gap-5 lg:col-span-6 lg:gap-6">
             {PRINCIPLES.map((principle, index) => {
               const isHighlighted = activePrinciple === index;
-              const baseDelay = prefersReducedMotion ? 0 : index * 0.06;
+              const baseDelay = prefersReducedMotion ? 0 : index * 0.1;
               return (
                 <motion.button
                   key={principle.number}
@@ -126,7 +126,7 @@ export function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_ONCE}
                   transition={{
-                    duration: 0.45,
+                    duration: 0.62,
                     delay: baseDelay,
                     ease: EDITORIAL_EASE,
                   }}
@@ -160,7 +160,7 @@ export function About() {
                       <RevealText delay={baseDelay + 0.1} yOffset={8}>
                         <h3
                           className={cn(
-                            "mt-2 text-2xl leading-[1.15] font-bold tracking-tight sm:text-[28px]",
+                            "mt-2 text-2xl leading-[1.15] font-semibold tracking-tight sm:text-[28px]",
                             principle.titleClass,
                           )}
                         >

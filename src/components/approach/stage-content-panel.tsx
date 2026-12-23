@@ -22,7 +22,7 @@ export function StageContentPanel({
     initial: prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y },
     animate: { opacity: 1, y: 0 },
     transition: {
-      duration: prefersReducedMotion ? 0 : 0.36,
+      duration: prefersReducedMotion ? 0 : 0.54,
       delay: prefersReducedMotion ? 0 : delay,
       ease: EDITORIAL_EASE,
     },
@@ -42,7 +42,7 @@ export function StageContentPanel({
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: EDITORIAL_EASE }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: EDITORIAL_EASE }}
         >
           {/* 1. Active Phase Label & Heading First */}
           <div className="flex items-start justify-between gap-4">
@@ -50,13 +50,13 @@ export function StageContentPanel({
               <p className="font-mono text-xs font-semibold tracking-[0.2em] text-[#FF7900] uppercase">
                 PHASE {stage.number} OF {totalLabel}
               </p>
-              <h3 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[38px] lg:leading-[1.1]">
+              <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-[38px] lg:leading-[1.1]">
                 {stage.title}
               </h3>
             </motion.div>
 
             <motion.span
-              {...fadeSlide(0.04, 8)}
+              {...fadeSlide(0.06, 8)}
               aria-hidden="true"
               className="font-mono text-[60px] leading-none font-bold tracking-tighter text-white/15 select-none sm:text-[80px] lg:text-[96px]"
             >
@@ -66,7 +66,7 @@ export function StageContentPanel({
 
           {/* 2. Description Reveals Next */}
           <motion.p
-            {...fadeSlide(0.1, 10)}
+            {...fadeSlide(0.16, 10)}
             className="mt-4 max-w-2xl text-base leading-relaxed text-[#A3A3A3] sm:text-lg"
           >
             {stage.description}
@@ -74,7 +74,7 @@ export function StageContentPanel({
 
           {/* 3. Visual Mockup Reveals Smoothly */}
           <motion.div
-            {...fadeSlide(0.16, 8)}
+            {...fadeSlide(0.26, 8)}
             className="mt-6 flex items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#080808] px-3 py-2 [&>svg]:max-h-[205px] lg:[&>svg]:max-h-[230px]"
           >
             <Visual isActive isCompleted={false} />
@@ -83,7 +83,7 @@ export function StageContentPanel({
           {/* 4. Supporting Label & Bullet Points Afterward */}
           <div className="mt-6 border-t border-[#292929] pt-5">
             <motion.p
-              {...fadeSlide(0.22, 6)}
+              {...fadeSlide(0.34, 6)}
               className="font-mono text-[11px] font-semibold tracking-[0.18em] text-zinc-500 uppercase"
             >
               KEY DELIVERABLES
@@ -92,7 +92,7 @@ export function StageContentPanel({
               {stage.deliverables.map((item, idx) => (
                 <motion.li
                   key={item}
-                  {...fadeSlide(0.26 + idx * 0.05, 8)}
+                  {...fadeSlide(0.4 + idx * 0.07, 8)}
                   className="flex items-center gap-2"
                 >
                   <span

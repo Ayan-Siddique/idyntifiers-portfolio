@@ -74,7 +74,7 @@ export function DiscoverVisual({ isActive, isCompleted }: StageVisualProps) {
             textAnchor="middle"
             className="fill-neutral-700 dark:fill-zinc-300"
             fontSize="8.5"
-            fontFamily="monospace"
+            fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
             letterSpacing="0.08em"
           >
             {node.label}
@@ -116,7 +116,7 @@ export function DiscoverVisual({ isActive, isCompleted }: StageVisualProps) {
           textAnchor="middle"
           className="fill-neutral-900 dark:fill-white"
           fontSize="9"
-          fontFamily="monospace"
+          fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
           fontWeight="600"
           letterSpacing="0.08em"
         >
@@ -193,7 +193,7 @@ export function StrategizeVisual({ isActive, isCompleted }: StageVisualProps) {
         y="38"
         className="fill-neutral-500 dark:fill-zinc-500"
         fontSize="8.5"
-        fontFamily="monospace"
+        fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
         letterSpacing="0.12em"
       >
         ARCHITECTURE &amp; ROADMAP
@@ -223,7 +223,7 @@ export function StrategizeVisual({ isActive, isCompleted }: StageVisualProps) {
         y="66"
         fill="#FFFFFF"
         fontSize="7.5"
-        fontFamily="monospace"
+        fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
         letterSpacing="0.08em"
       >
         01 STACK SELECTION
@@ -255,7 +255,7 @@ export function StrategizeVisual({ isActive, isCompleted }: StageVisualProps) {
         y="98"
         className="fill-neutral-900 dark:fill-white"
         fontSize="7.5"
-        fontFamily="monospace"
+        fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
         letterSpacing="0.08em"
       >
         02 SYSTEM BLUEPRINT
@@ -288,7 +288,7 @@ export function StrategizeVisual({ isActive, isCompleted }: StageVisualProps) {
         y="130"
         className="fill-white dark:fill-neutral-950"
         fontSize="7.5"
-        fontFamily="monospace"
+        fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
         letterSpacing="0.08em"
       >
         03 DELIVERY PLAN
@@ -410,7 +410,7 @@ export function DesignVisual({ isActive, isCompleted }: StageVisualProps) {
           y="40"
           className="fill-neutral-500 dark:fill-zinc-500"
           fontSize="8"
-          fontFamily="monospace"
+          fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
           letterSpacing="0.12em"
         >
           DESIGN TOKENS
@@ -503,7 +503,7 @@ export function DevelopVisual({ isActive, isCompleted }: StageVisualProps) {
         y="38"
         className="fill-neutral-500 dark:fill-zinc-500"
         fontSize="8"
-        fontFamily="monospace"
+        fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
         letterSpacing="0.1em"
       >
         src/core/service.ts
@@ -581,7 +581,7 @@ export function DevelopVisual({ isActive, isCompleted }: StageVisualProps) {
             y={box.y + 20}
             className="fill-neutral-800 dark:fill-zinc-200"
             fontSize="8.5"
-            fontFamily="monospace"
+            fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
             fontWeight="600"
           >
             {box.title}
@@ -591,7 +591,7 @@ export function DevelopVisual({ isActive, isCompleted }: StageVisualProps) {
             y={box.y + 34}
             fill="#FF7900"
             fontSize="8"
-            fontFamily="monospace"
+            fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
             letterSpacing="0.08em"
           >
             ● {box.badge}
@@ -650,7 +650,7 @@ export function DeliverVisual({ isActive, isCompleted }: StageVisualProps) {
         y="39"
         className="fill-neutral-700 dark:fill-zinc-300"
         fontSize="8.5"
-        fontFamily="monospace"
+        fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
         letterSpacing="0.1em"
       >
         PRODUCTION · TELEMETRY
@@ -661,7 +661,7 @@ export function DeliverVisual({ isActive, isCompleted }: StageVisualProps) {
         textAnchor="end"
         fill="#FF7900"
         fontSize="9"
-        fontFamily="monospace"
+        fontFamily="var(--font-space-grotesk), var(--font-display), sans-serif"
         fontWeight="700"
       >
         99.98% UPTIME

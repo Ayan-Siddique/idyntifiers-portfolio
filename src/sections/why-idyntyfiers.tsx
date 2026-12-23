@@ -118,7 +118,7 @@ export function WhyIdyntyfiers() {
     : { opacity: 0, y: 18 };
 
   const itemTransition = (delay: number) => ({
-    duration: 0.45,
+    duration: 0.62,
     delay: prefersReducedMotion ? 0 : delay,
     ease: EDITORIAL_EASE,
   });
@@ -161,7 +161,7 @@ export function WhyIdyntyfiers() {
                     </span>
                   </RevealText>
                   <RevealText delay={0.11} yOffset={10}>
-                    <h3 className="mt-3 text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-4xl">
+                    <h3 className="mt-3 text-3xl leading-[1.1] font-semibold tracking-tight text-white sm:text-4xl">
                       {lead.title}
                     </h3>
                   </RevealText>
@@ -259,7 +259,7 @@ export function WhyIdyntyfiers() {
                 </span>
               </RevealText>
               <RevealText delay={0.15} yOffset={10}>
-                <h3 className="mt-2 text-2xl leading-[1.15] font-bold tracking-tight text-neutral-950 sm:text-3xl">
+                <h3 className="mt-2 text-2xl leading-[1.15] font-semibold tracking-tight text-neutral-950 sm:text-3xl">
                   {second.title}
                 </h3>
               </RevealText>
@@ -287,7 +287,7 @@ export function WhyIdyntyfiers() {
                   </span>
                 </RevealText>
                 <RevealText delay={0.15} yOffset={10}>
-                  <h3 className="mt-2 text-2xl leading-[1.15] font-bold tracking-tight text-neutral-950 sm:text-3xl">
+                  <h3 className="mt-2 text-2xl leading-[1.15] font-semibold tracking-tight text-neutral-950 sm:text-3xl">
                     {third.title}
                   </h3>
                 </RevealText>
@@ -323,7 +323,7 @@ export function WhyIdyntyfiers() {
                   </span>
                 </RevealText>
                 <RevealText delay={0.18} yOffset={10}>
-                  <h3 className="mt-2 text-2xl leading-[1.15] font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[34px]">
+                  <h3 className="mt-2 text-2xl leading-[1.15] font-semibold tracking-tight text-neutral-950 sm:text-3xl lg:text-[34px]">
                     {fourth.title}
                   </h3>
                 </RevealText>
